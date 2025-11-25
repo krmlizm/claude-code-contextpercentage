@@ -20,10 +20,9 @@ else
   CONTEXT_USED=0
 fi
 
-# Budget and remaining (subtract 45k autocompact buffer)
+# Budget and remaining (match Claude Code calculation)
 CONTEXT_BUDGET=200000
-AUTOCOMPACT_BUFFER=45000
-FREE_SPACE=$((CONTEXT_BUDGET - CONTEXT_USED - AUTOCOMPACT_BUFFER))
+FREE_SPACE=$((CONTEXT_BUDGET - CONTEXT_USED))
 PERCENTAGE=$((FREE_SPACE * 100 / CONTEXT_BUDGET))
 
 # Color based on remaining percentage
