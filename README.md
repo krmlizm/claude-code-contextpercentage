@@ -15,8 +15,7 @@ Colors:
 
 ## Features
 
-- **Accurate tracking**: Includes cache_read, cache_create, input, and output tokens
-- **Autocompact buffer**: Accounts for Claude Code's 45k reserved buffer
+- **Accurate tracking**: Matches Claude Code's context calculation exactly
 - **Real-time updates**: Updates after every message
 - **Lightweight**: Simple bash script, no dependencies except `jq`
 
@@ -64,7 +63,8 @@ The script calculates context usage by parsing Claude Code's transcript JSON:
 
 ```bash
 CONTEXT_USED = cache_read + cache_create + input + output
-FREE_SPACE = 200,000 - CONTEXT_USED - 45,000 (autocompact buffer)
+FREE_SPACE = 200,000 - CONTEXT_USED
+PERCENTAGE = (FREE_SPACE / 200,000) * 100
 ```
 
 ### Token Types
@@ -74,14 +74,10 @@ FREE_SPACE = 200,000 - CONTEXT_USED - 45,000 (autocompact buffer)
 - **input**: New user input for this turn only
 - **output**: Assistant's response this turn only
 
-### Autocompact Buffer
-
-Claude Code reserves 45k tokens (22.5% of 200k window) as a buffer before triggering auto-compaction. The statusline accounts for this to show truly available space.
-
 ## Known Limitations
 
-- **Approximation**: Claude Code doesn't expose context data to statuslines ([GitHub Issue #5477](https://github.com/anthropics/claude-code/issues/5477))
-- **Close but not exact**: May differ from `/context` command by ~5-10k tokens due to internal overhead
+- **Transcript-based**: Claude Code doesn't expose context data to statuslines ([GitHub Issue #5477](https://github.com/anthropics/claude-code/issues/5477))
+- **Percentage match**: Matches Claude Code's "Context left until auto-compact" percentage display
 - **Transcript dependency**: Requires transcript files to exist (created automatically by Claude Code)
 
 ## Troubleshooting
